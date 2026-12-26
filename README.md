@@ -5,7 +5,7 @@ any audio file FFmpeg can decode.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/dark.jpg">
-  <img src="docs/light.jpg" alt="Spek showing the spectrogram of a short tune">
+  <img src="docs/light.jpg" alt="Spek showing the spectrogram of a song">
 </picture>
 
 This is an independent, slimmed-down Rust version of [Spek](https://github.com/alexkay/spek) by
