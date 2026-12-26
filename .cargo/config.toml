@@ -1,0 +1,14 @@
+[env]
+MACOSX_DEPLOYMENT_TARGET = "12.0"
+# LIBDIR rather than PATH, so that pkg-config doesn't find an FFmpeg from Homebrew. A PKG_CONFIG_PATH
+# or FFMPEG_DIR of your own would still win.
+PKG_CONFIG_LIBDIR = { value = "deps/ffmpeg/lib/pkgconfig", relative = true }
+PKG_CONFIG_ALL_STATIC = "1"
+
+[target.aarch64-apple-darwin]
+# The AppKit bindings mention many frameworks that Spek never uses.
+rustflags = ["-C", "link-arg=-Wl,-dead_strip_dylibs"]
+
+# Cargo's own `install` puts command-line tools in ~/.cargo/bin; this puts the app in /Applications.
+[alias]
+install-app = "run --quiet --package xtask --"

@@ -1,0 +1,27 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "xtask"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "GPL-3.0-only"
+publish = false
+
+[workspace.dependencies]
+spek-core = { path = "crates/spek-core" }
+spek-decode = { path = "crates/spek-decode" }
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "warn"
+
+# Unoptimised analysis makes the tests crawl.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
